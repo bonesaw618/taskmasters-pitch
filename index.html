@@ -60,6 +60,10 @@ const alt=[
 ['The last ball goes on a precarious sculpture','The sculpture tilts as its builder rounds the corner','The Host crouches to measure the one remaining block']];
 const main=document.querySelector('main'),zoom=document.querySelector('dialog');
 function sketch(i,j){
+ if(i===1 && (j===1 || j===2)){
+  const offset=j===1 ? -1.3 : -103.9;
+  return '<span class="panel" style="--x:'+offset+'%;--y:-1.3%"><img style="width:205.2%;height:102.6%" alt="'+alt[i][j]+'" src="rough-chuck.png"></span>';
+ }
  const row=i%2;
  return '<span class="panel" style="--x:'+(-1-102*j)+'%;--y:'+(-1-102*row)+'%;--crop:'+(-1-102*row-[19,23,20,4][i])+'%"><img alt="'+alt[i][j]+'" src="rough-'+(i<2?'a':'b')+'.png"></span>'
 }
